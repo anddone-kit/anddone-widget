@@ -8,18 +8,18 @@
   <!--  Loading the JS From the AndDone -->
   <script src="https://paymentwidget.qat.anddone.com/andDone.js"></script>
 
-  <!-- This is where we define client side configurable values.
-  Following values are to be define for each transaction on a call from server amount, title(merchant reference), expiresIn, paymentIntentToken -->
+  <!-- This is where client-side configurable values are defined.
+  For each transaction on a server call, the following values must be defined: amount, title (merchant reference), expiresIn, paymentIntentToken. -->
   <script src="./constants.js"></script>
 
   <!-- If the newPaymentIntentToken value is set to empty (""), include checkout.js in index.html. 
-  checkout.js is in responsible of generating test payment intent based on the amount, title, and expiresIn values specified above. -->
+ checkout.js is responsible of generating test payment intent based on the amount, title, and expiresIn values specified above. -->
   <!-- <script src="./checkout.js"></script> -->
 </head>
 
 <body>
   <div>
-    <!-- NOTE:Please use any one of the following  methods to load the widget  -->
+    <!-- NOTE: To load the widget, use one of the methods provided.  -->
 
     <!-- default container -->
 
@@ -33,7 +33,7 @@
   </div>
 
   <script>
-    /* If you have payment intent token, you can use it to create the widget else call get test token function from checkout.js */
+    /* If you have a payment intent token, you may use it to create the widget; otherwise, call the get test token function from checkout.js */
     if (newPaymentIntentToken) {
       loadcontent(newPaymentIntentToken);
     } else {
@@ -42,19 +42,19 @@
 
     /* 
     Invoke this function to load the widget.
-    pluginOption helps customize the widget, theme is currently defaulted to classic theme
+    The pluginOption aids in widget customization; the theme is currently set to classic.
     container: "DIV_ID" //replace with div id 
-    container is an <div> identifier in which widget is loaded. If container value is not set default payment-container is used to load widget.
+    container is an <div> identifier in which widget is loaded. If no container value is specified, the default payment-container is used to load the widget.
     */
     function loadcontent(token) {
       let pluginOption = {
         theme: "classic", // classic, modern, minimal, vibrant
-        container: "mywidget", // id of the div to render the widget.It is required when using dynamic container 
+        container: "mywidget", // This is the  id of the div to render the widget. When utilizing a dynamic container, it is required.
       }
 
-      // Initialize the plugin with payment intent token and plugin options
+      // Initialize the plugin using a payment intent token and plugin options.
       let andDone = new AndDone(token, pluginOption);
-      // Using onload function to perform some action after the widget is loaded and ready
+      // After the widget has been loaded and is ready, use the onload function to perform some action.
       andDone.onload = (plugin) => {
         // remove loader 
         console.log("Widget loaded successfully");

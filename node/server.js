@@ -73,5 +73,5 @@ fetch(`${ANDDONE_API}/secure/paymentintents`, requestOptions)
   
 });
 
-//server listening on port 4242
+//server listening on port 4200
 app.listen(APP_PORT, () => {console.log(`Server listening on http://localhost:${APP_PORT}`)});

@@ -1,11 +1,11 @@
 /* 
-If newPaymentIntentToken value is set to empty ("") then please include checkout.js in index.html.
-checkout.js is responsible for creating test payment intent using amount, title, expiresIn values defined in constants.js
+If the newPaymentIntentToken value is set to empty (""), include checkout.js in index.html. 
+checkout.js is responsible of generating test payment intent based on the amount, title, and expiresIn values specified above.
 */
 
 // create a test order (payment intent token)
 function createOrder() {
-  // Fetching the data from  your server
+  // Fetching the data from your server
     return fetch("http://localhost:4200/create-payment-intent", {
       method: "POST",
       headers: {"Content-Type": "application/json"},

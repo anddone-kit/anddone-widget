@@ -1,9 +1,9 @@
 # Get started with the AndDone.js
 
 
-AndDone Widget is a payment page hosted by AndDone where users complete all the steps of the payment process by selecting the payment method, selecting the price point and completing the payment on their browsers. The price charges and fee are configured via Merchant Area.
+AndDone Widget is a payment page hosted by AndDone where users complete all the steps of the payment process by selecting the payment method, price point and complete the payment on their browsers. The price charges and fee are configured via Merchant Area.
 
-AndDone Widget is designed for easy, quick and secure methods for payment acceptance from your clients on websites. Using AndDone Widget, client's card details are transferred completely secure directly to the AndDone and do not stay on your site or server.
+AndDone Widget is designed for simple, quick, and secure payment acceptance from your clients on website. When you use the AndDone Widget, your clients' credit card information is securely sent straight to AndDone and does not remain on your site or server.
 
 
 ## Table of contents
@@ -56,7 +56,7 @@ Copy `.env.example` to a new file called `.env` and fill out the environment var
 cp .env.example node/.env -- copy to node folder
 ```
 
-> NOTE: `.env` files are a convenient local development tool. Never run a production application using an environment file with secrets in it.
+> NOTE: `.env` files are a convenient local development tool. Never execute a production application from an environment file containing secrets.
 
 ## 3. Run the sample server
 
@@ -66,7 +66,7 @@ cp .env.example node/.env -- copy to node folder
   and app key to the `x-app-key` variable in `.env` file
 - This sample server consist of code which create payment intent and return the payment internet token when request is made from front end.
 - Run the sample server:
-- Once started with one of the commands below, the server will be running on http://localhost:4200 for the backend. 
+- The server will be operating on http://localhost:4200 for the backend once launched using one of the instructions below. 
 
 ##### Node
 
@@ -98,15 +98,15 @@ $ node server.js
   <script src="./constants.js"></script>
 ```
 
->Note: This is where we define client side configurable values.
+>Note: This is where client-side configurable values are defined.
 
-- If newPaymentIntentToken value from constant.js is set to empty ("") then please include checkout.js in index.html:
+- If the newPaymentIntentToken value from constants.js is set to empty (""), include checkout.js in index.html. 
 
 ```
   <script src="./checkout.js"></script>
 ```
 
->Note: checkout.js is responsible for creating test payment intent using amount, title, expiresIn values.
+>Note: checkout.js is responsible of generating test payment intent based on the amount, title, and expiresIn values specified above.
 
 ## How to initialize AndDone ?
 
