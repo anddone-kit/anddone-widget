@@ -1,7 +1,6 @@
 /* 
-If newPaymentIntentToken value is set to empty ("") then please include checkout.js in index.html
-checkout.js is responsible for creating test payment intent using amount, title, expiresIn values defined
-in constants.js
+If newPaymentIntentToken value is set to empty ("") then please include checkout.js in index.html.
+checkout.js is responsible for creating test payment intent using amount, title, expiresIn values defined in constants.js
 */
 
 // create a test order (payment intent token)

@@ -16,6 +16,7 @@ AndDone Widget is designed for easy, quick and secure methods for payment accept
   - [node](#node)
 - [4. Client side configurations](#4-client-side-configuration)
     - [Installation](#installation)
+    - [Setup Configurable Values](#setup-configurable-values)
     - [How to initialize AndDone ?](#how-to-initialize-anddone)
       - [Create payment container](#create-payment-container)
         - [1. Default Container](#1-default-container)
@@ -89,6 +90,24 @@ $ node server.js
 
 >Note: To be compliant, always load AndDone.js from paymentwidget.anddone.com. Do not create your own bundle or install js on your hosted server.
 
+### setup configurable values
+
+- Add the following HTML snippet to your web page, preferably in the `<head>` tag of your web page after loading the AndDone.js:
+
+```
+  <script src="./constants.js"></script>
+```
+
+>Note: This is where we define client side configurable values.
+
+- If newPaymentIntentToken value from constant.js is set to empty ("") then please include checkout.js in index.html:
+
+```
+  <script src="./checkout.js"></script>
+```
+
+>Note: checkout.js is responsible for creating test payment intent using amount, title, expiresIn values.
+
 ## How to initialize AndDone ?
 
 ### create payment container
@@ -103,7 +122,7 @@ $ node server.js
 - Add an empty placeholder div with the property “payment-container” where you can display payment container.
 
  ```
-         <!-- default container -->
+        <!-- default container -->
 
         <div payment-container ></div>
  ```
@@ -115,7 +134,7 @@ $ node server.js
   ###### Note: It is mandatory to pass a pluginOption object, if you want to use a dynamic container.
 
 ```
-         <!-- Dynamic container -->
+    <!-- Dynamic container -->
 
      <div id="mywidget" ></div>   //id of the container can be of your choice
 ```
@@ -142,7 +161,7 @@ $ node server.js
      let pluginOption ={
                       theme : "classic",   // classic, modern, minimal, vibrant
                       container: "DIV_ID" //replace with div id
-                       }
+                  }
   ```
 
 >###### Note :-
@@ -219,5 +238,5 @@ Sample Output Screen
 
 ![Example](sample-image.png)
 
-- Navigate to [http://localhost:4242](http://localhost:4242) in your browser, enter `4000620000000007` as the test card number with a expiration date '03/30' and `737` as the CVV Code and click Confirm.
+- Navigate to [http://localhost:4200](http://localhost:4200) in your browser, enter `4000620000000007` as the test card number with a expiration date '03/30' and `737` as the CVV Code and click Confirm.
 - You should see a payment confirmation page.
