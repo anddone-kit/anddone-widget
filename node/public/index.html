@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>AndDone JS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--  Loading the JS From the AndDone -->
+  <script src="https://paymentwidget.qat.anddone.com/andDone.js"></script>
+
+  <!-- This is where we define client side configurable values 
+  Following values are to be define for each transaction on a call from server  
+  amount, title(merchant reference), expiresIn, paymentIntentToken -->
+  <script src="./constants.js"></script>
+
+  <!-- If newPaymentIntentToken value is set to empty ("") then please include checkout.js in index.html
+  checkout.js is responsible for creating test payment intent using amount, title, expiresIn values defined
+  above -->
+  <!-- <script src="./checkout.js"></script> -->
+</head>
+
+<body>
+  <div>
+    <!-- NOTE:Please use any one of the following  methods to load the widget  -->
+
+    <!-- default container -->
+
+    <!-- <div payment-container > -->
+    <!-- widget is inject -->
+    <!-- </div>  -->
+
+    <!-- Dynamic container example -->
+    <div id="mywidget"></div>
+
+  </div>
+
+  <script>
+    /* If you have payment intent token, you can use it to create the widget 
+      else call get test token function from checkout.js
+    */
+    if (newPaymentIntentToken) {
+      loadcontent(newPaymentIntentToken);
+    } else {
+      getAsyncToken();
+    }
+
+    /* Invoke this function to load the widget 
+      pluginOption helps customize the widget
+      theme is currently defaulted to classic theme
+      container: "DIV_ID" //replace with div id 
+      container is an <div> identifier in which widget is loaded. If container value is not 
+      set default payment-container is used to load widget.
+    */
+    function loadcontent(token) {
+      let pluginOption = {
+        theme: "classic", // classic, modern, minimal, vibrant
+        container: "mywidget", // id of the div to render the widget.It is required when using dynamic container 
+      }
+
+      // Initialize the plugin with payment intent token and plugin options
+      let andDone = new AndDone(token, pluginOption);
+      // Using onload function to perform some action after the widget is loaded and ready
+      andDone.onload = (plugin) => {
+        // remove loader 
+        console.log("Widget loaded successfully");
+      }
+    }
+  </script>
+</body>
+
+</html>
