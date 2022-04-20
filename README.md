@@ -35,14 +35,14 @@ AndDone Widget is designed for simple, quick, and secure payment acceptance from
 Using https:
 
 ```bash
-git clone https://github.com/AndDone-LLC/AndDone-widget-sample-payment.git
+git clone https://github.com/AndDone-LLC/anddone-widget.git
 cd AndDone-widget-sample-payment
 ```
 
 Alternatively, if you use ssh:
 
 ```bash
-git clone git@github.com:AndDone-LLC/AndDone-widget-sample-payment.git
+git clone git@github.com:AndDone-LLC/anddone-widget.git
 cd AndDone-widget-sample-payment
 ```
 
