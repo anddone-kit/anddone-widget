@@ -85,7 +85,7 @@ $ node server.js
 - Add the following HTML snippet to your web page, preferably in the `<head>` tag of your web page:
 
 ```
-  <script src="https://paymentwidget.qat.anddone.com/andDone.js"></script>
+  <script src="https://paymentwidget.anddone.com/andDone.js"></script>
 ```
 
 >Note: To be compliant, always load AndDone.js from paymentwidget.anddone.com. Do not create your own bundle or install js on your hosted server.
