@@ -46,7 +46,8 @@ var requestOptions = {
   headers: {
     "x-app-key":APP_KEY,        // replace with your  app key in .env file
     "x-api-key":API_KEY,       // replace with your api key in .env file
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "Origin":`http://localhost:${APP_PORT}`
             },
   body: data,
   redirect: 'follow'
