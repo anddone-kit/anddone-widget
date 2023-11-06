@@ -63,7 +63,27 @@
         }); 
 
         plugin.addEvent("onAfterSubmit", (data) => {
-            console.log("after submit event ", data)
+            console.log("onAfterSubmit == payment successful or failed ", data)
+    
+            /* If the user wants to perform any action after the summary page, then use settimeout 
+            to set a delay of a few seconds to perform the action. Refer to the below code. */
+            if(data.transactionResult.success == true){
+              // use this block for success action after summary page
+              // setTimeout(()=>{
+              //   window.open('http://www.google.com');
+              // }, 500);
+            }
+
+            /* If the user wants to perform an action just after a successful transaction without 
+            getting a summary page, then they can use the below block of code. */
+            if(data.transactionResult.success == true){
+              // use this block for success action without/before summary page
+            }
+
+            if(data.transactionResult.success == false){
+              // use this block for failure action
+            }
+
         }); 
       }
     }
