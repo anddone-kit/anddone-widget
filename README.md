@@ -14,6 +14,7 @@ AndDone Widget is designed for simple, quick, and secure payment acceptance from
 - [2. Set up your environment variables](#2-set-up-your-environment-variables)
 - [3. Run the sample server](#3-run-the-sample-server)
   - [node](#node)
+  - [PHP](#PHP)
 - [4. Client side configurations](#4-client-side-configuration)
     - [Installation](#installation)
     - [Setup Configurable Values](#setup-configurable-values)
