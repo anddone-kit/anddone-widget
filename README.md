@@ -75,6 +75,12 @@ $ cd ./node
 $ npm i
 $ node server.js
 ```
+##### PHP
+
+```bash
+$ cd js
+$ php -S localhost:4200 server.php
+```
 
 <!-- - The sample server will start running on port 4200 -->
 
