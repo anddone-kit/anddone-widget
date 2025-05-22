@@ -48,7 +48,7 @@ Alternatively, if you use ssh:
 git clone git@github.com:AndDone-LLC/anddone-widget.git
 cd AndDone-widget-sample-payment
 ```
-
+For PHP setup - Use **php** branch instead of **main**.
 
 ## 2. Set up your environment variables
 
@@ -81,7 +81,6 @@ $ node server.js
 ##### PHP
 
 ```bash
-$ cd js
 $ php -S localhost:4200 server.php
 ```
 
@@ -248,13 +247,10 @@ Sample Output Screen
 
 ##### Node_firstPayment
 
-```
-- Navigate to [http://localhost:4200](http://localhost:4200) in your browser, enter `4000620000000007` as the test card number with a expiration date '03/30' and `737` as the CVV Code and click Confirm.
-```
+  - Navigate to [http://localhost:4200](http://localhost:4200) in your browser, enter `4000620000000007` as the test card number with a expiration date '03/30' and `737` as the CVV Code and click Confirm.
+  
 ##### PHP_firstPayment
 
-```
-- Run your Frontend application on different port other than 4200 and then navigate to same port example - [http://localhost:4300](http://localhost:4300) in your browser, enter `4000620000000007` as the test card number with a expiration date '03/30' and `737` as the CVV Code and click Confirm.
-```
+  - Run your Frontend application on different port other than 4200 and then navigate to same port (example - [http://localhost:4300](http://localhost:4300)) in your browser, enter `4000620000000007` as the test card number with a expiration date '03/30' and `737` as the CVV Code and click Confirm.
 
-- You should see a payment confirmation page.
+You should see a payment confirmation page.
