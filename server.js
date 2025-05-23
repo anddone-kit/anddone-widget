@@ -1,26 +1,21 @@
 const express = require("express");
 var fetch = require('node-fetch');
-var cors = require('cors')
-require("dotenv").config()
+var cors = require('cors');
+const dotenv = require('dotenv');
+dotenv.config();
 const app = express();
 app.use(express.static("public"));
 app.use(express.json());
 app.use(cors())
-
 
 const APP_PORT = process.env.APP_PORT || 4200;
 const API_KEY = process.env.API_KEY;
 const APP_KEY = process.env.APP_KEY;
 const ANDDONE_API = process.env.ANDDONE_API
 
-
 //create a server endpoint
-
-
 app.post("/create-payment-intent", async (req, res) => {
-
 //Fetching the payment details from the request body
-
   const { amount,title,expiresIn } = req.body;
 
   
@@ -47,7 +42,7 @@ var requestOptions = {
     "x-app-key":APP_KEY,        // replace with your  app key in .env file
     "x-api-key":API_KEY,       // replace with your api key in .env file
     "Content-Type": "application/json",
-    "Origin":`http://localhost:${APP_PORT}`
+    "Origin":"http://localhost:4200",
             },
   body: data,
   redirect: 'follow'
@@ -63,7 +58,6 @@ fetch(`${ANDDONE_API}/secure/paymentintents`, requestOptions)
 {   
 
   // Send the PaymentIntent token back to the frontend
-
     return res.send({
       paymentIntentToken: result.paymentToken
     })

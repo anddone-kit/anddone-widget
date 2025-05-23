@@ -4,9 +4,9 @@ checkout.js is responsible of generating test payment intent based on the amount
 */
 
 // create a test order (payment intent token)
-function createOrder() {
+async function createOrder() {
   // Fetching the data from your server
-    return fetch("http://localhost:4200/create-payment-intent", {
+    return await fetch("http://localhost:4200/create-payment-intent", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({

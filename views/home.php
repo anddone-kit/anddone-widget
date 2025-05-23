@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html>
-
 <head>
+    <title><?= APP_NAME ?></title>
+</head>
+<body>
+    <h1>Welcome to <?= APP_NAME ?>!</h1>
+    <p>This is the home page.</p>
+
+  <head>
   <meta charset="utf-8" />
   <title>AndDone JS</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!--  Loading the JS From the AndDone -->
-  <script src="https://paymentwidget.uat.anddone.com/andDone.js"></script>
+  <script src="https://paymentwidget.qat.anddone.com/andDone.js"></script>
 
   <!-- This is where client-side configurable values are defined.
   For each transaction on a server call, the following values must be defined: amount, title (merchant reference), expiresIn, paymentIntentToken. -->
@@ -14,7 +20,8 @@
 
   <!-- If the newPaymentIntentToken value is set to empty (""), include checkout.js in index.html. 
  checkout.js is responsible of generating test payment intent based on the amount, title, and expiresIn values specified above. -->
-  <!-- <script src="./checkout.js"></script> -->
+  <script src="./checkout.js"></script>
+  <!-- <script src="js/server.js"></script> -->
 </head>
 
 <body>
@@ -54,7 +61,7 @@
 
       // Initialize the plugin using a payment intent token and plugin options.
       let andDone = new AndDone(token, pluginOption);
-      // After the widget has been loaded and is ready, use the onload function to perform some action.
+      // After the widget has been loaded and is ready, use the onload function to perform some action. 
       andDone.onload = (plugin) => {
         // remove loader 
   
@@ -89,5 +96,5 @@
     }
   </script>
 </body>
-
+</body>
 </html>
