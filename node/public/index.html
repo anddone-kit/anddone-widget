@@ -83,8 +83,51 @@
             if(data.transactionResult.success == false){
               // use this block for failure action
             }
+            if(data.paidInFull){
+              console.log('Paid in full');
+              // use this block for paid in full action
+            } else {
+              console.log('Paid with Downpayment');
+              // use this block for paid with Downpayment action
+            }
 
-        }); 
+        });
+
+        plugin.addEvent("onValidate", (data) => {
+          console.log("on validate event");
+          return new Promise((resolve) => {
+          //alert("Invalid input detected. Please enter a valid 10-digit account number.")
+             // Client can call it's own function/validation here and return a value
+          setTimeout(() => resolve(true), 5000);
+          });
+        });
+        plugin.addEvent("onLoadComplete", (data) => {
+          console.log("Payment form is successfully loaded.");
+        });
+        
+        plugin.addEvent("onEsignComplete", (data) => {
+          console.log("onEsignComplete", data);
+          if(data.isPFASigned){
+            // use this block to check for PFASigned action
+          } else {
+            // use this block to check for PFA not signed action
+          }
+          if(data.isAPASigned){
+            // use this block to check for APASigned action
+          } else {
+            // use this block to check for APA not signed action
+          }
+        });
+        plugin.addEvent("onAutopayEnrolled", (data) => {
+          console.log("onAutopayEnrolled == Autopay enrollment successful or failed ", data);
+          if(data.isAutopayEnrolled){
+            // use this block for autopay enrolled action
+            // For example, you can redirect to a thank you page or show a success message.
+          } else {
+            // use this block for autopay not enrolled action
+            // For example, you can show an error message or prompt the user to enroll again.
+          }
+        });  
       }
     }
   </script>
