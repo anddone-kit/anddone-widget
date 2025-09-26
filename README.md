@@ -27,7 +27,14 @@ AndDone Widget is designed for simple, quick, and secure payment acceptance from
 - [5. Customizing Plugin (Optional)](#5-customizing-plugin-optional)
   - [Themes](#themes)
   - [Variables](#variables)
-- [6. Process your first payment](#6-process-your-first-payment)
+- [6. Customizable events available (Optional)](#6-customizing-plugin-optional)
+  - [onLoadComplete](#onLoadComplete)
+  - [onBeforeSubmit](#onBeforeSubmit)
+  - [onAfterSubmit](#onAfterSubmit)
+  - [onValidate](#onValidate)
+  - [onEsignComplete](#onEsignComplete)
+  - [OnAutopayEnrolled](#onAutopayEnrolled)
+- [7. Process your first payment](#7-process-your-first-payment)
   - [node](#node_firstPayment)
   - [PHP](#PHP_firstPayment)
 
@@ -151,7 +158,8 @@ $ php -S localhost:4200 server.php
 - The payment intent token is a unique key returned from AndDone as part of a PaymentIntent. This key lets you initialize the AndDone instance to process the payment.
 - If you already have the payment intent token then you can initialize the AndDone instance with same. 
 - If you do not have payment intent token then make a request to your server with the checkout details which will return the token and then initialize the AndDone instance object with the payment-intent-token returned by your server.
-- If you dont know how to create payment intent please use  [ sample server](#3-run-the-sample-server) in this repository for your reference
+- If you dont know how to create payment intent please use  [ sample server](#3-run-the-sample-server) in this repository for your reference. 
+>Note: Latin characters are not supported in the title while creating payment intent.
 - Initialize AndDone widget only after successfully receiving payment intent token from server.
 
  ```
@@ -239,8 +247,18 @@ $ php -S localhost:4200 server.php
 
 
 
+## 6. Customizable events available (Optional)
+  - onLoadComplete - This is the event to know if the payment form is successfully loaded.
+  - onBeforeSubmit - This is the event that can be triggered just before clicking the Submit Payment button.
+  - onAfterSubmit - This is the event that can be triggered just after clicking the Submit Payment button to know if the payment is successful or failed. Also, it can be used to check if the payment was done using Downpayment or Full payment was done.
+  - onValidate - This is the event in which user can call it's own function/validation here and return a value.
+  - onEsignComplete - This is the event to check if the Esign is successful or failed.
+  - onAutopayEnrolled - This is the event to check if the Autopay enrollment is successful or failed.
 
-## 6. Process your first payment
+>Note: All this events are stated in "node/public/index.html" file for your reference.
+
+
+## 7. Process your first payment
 Sample Output Screen
 
 ![Example](sample-image.png)
