@@ -1,5 +1,6 @@
 /* This is where client-side configurable values are defined.
 For each transaction on a server call, the following values must be defined: amount, title (merchant reference), expiresIn, paymentIntentToken.
+NOTE: It is the variables set in this file that are important, not the file itself. These variables can be defined elsewhere, but are placed here for your convenience.
 
 amount
 Amount refers to the amount of a transaction; value should be expressed in dollars and cents.

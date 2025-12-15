@@ -1,3 +1,5 @@
+/* This file serves as the backend interaction for the widget */
+
 const express = require("express");
 var fetch = require('node-fetch');
 var cors = require('cors')

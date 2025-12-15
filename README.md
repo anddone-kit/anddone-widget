@@ -46,54 +46,34 @@ Using https:
 
 ```bash
 git clone https://github.com/AndDone-LLC/anddone-widget.git
-cd AndDone-widget-sample-payment
+cd anddone-widget
 ```
 
 Alternatively, if you use ssh:
 
 ```bash
 git clone git@github.com:AndDone-LLC/anddone-widget.git
-cd AndDone-widget-sample-payment
+cd anddone-widget
 ```
 For PHP setup - Use **php** branch instead of **main**.
 
 ## 2. Set up your environment variables
 
+1. Find and note your company AndDone Developer settings
+    1. Login to (UAT) https://portal.uat.anddone.com/   (Production) https://portal.anddone.com/
+    2. In the left menu, click "Developer" then "API Keys"
+    3. Your X-APP-KEY will be the API Key
+    4. Your X-API-KEY will be the App Key
 
+2. Copy `.env.example` to a new file called `.env` and fill out the environment variables inside. `X-APP-KEY` and `X-API-KEY` must be filled out.
 
-Copy `.env.example` to a new file called `.env` and fill out the environment variables inside. `X-APP-KEY` and `X-API-KEY` must be filled out. Get your APP Key and API Key from the dashboard.
 ```bash
 cp .env.example node/.env -- copy to node folder
 ```
 
 > NOTE: `.env` files are a convenient local development tool. Never execute a production application from an environment file containing secrets.
 
-## 3. Run the sample server
-
-
-
-- After Adding your merchant API Key to the `x-api-key` variable
-  and app key to the `x-app-key` variable in `.env` file
-- This sample server consist of code which create payment intent and return the payment internet token when request is made from front end.
-- Run the sample server:
-- The server will be operating on http://localhost:4200 for the backend once launched using one of the instructions below. 
-
-##### Node
-
-```bash
-$ cd ./node
-$ npm i
-$ node server.js
-```
-##### PHP
-
-```bash
-$ php -S localhost:4200 server.php
-```
-
-<!-- - The sample server will start running on port 4200 -->
-
-## 4. Client side configuration
+## 3. Client side configuration
 
 ### Installation
 
@@ -113,7 +93,7 @@ $ php -S localhost:4200 server.php
   <script src="./constants.js"></script>
 ```
 
->Note: This is where client-side configurable values are defined.
+>Note: This is where client-side configurable values are defined. Please see node/publid/constants.js for details on the configurable values and how to use them.
 
 - If the newPaymentIntentToken value from constants.js is set to empty (""), include checkout.js in index.html. 
 
@@ -185,6 +165,31 @@ $ php -S localhost:4200 server.php
 >###### In case of dynamic div id, it is mandatory to provide id in pluginOption object else you will get error whereas the theme is optional in both cases.
 
 
+## 4. Run the sample server
+
+
+
+- After Adding your merchant API Key to the `x-api-key` variable
+  and app key to the `x-app-key` variable in `.env` file
+- This sample server consist of code which create payment intent and return the payment internet token when request is made from front end.
+- Run the sample server:
+- The server will be operating on http://localhost:4200 for the backend once launched using one of the instructions below. 
+
+##### Node
+
+```bash
+$ cd ./node
+$ npm i
+$ node server.js
+```
+##### PHP
+
+```bash
+$ php -S localhost:4200 server.php
+```
+
+<!-- - The sample server will start running on port 4200 -->
+
 ## 5. Customizing Plugin   (Optional)
 
 - Customize the plugin either using our themes or overriding the css variable in style tag. Use your company’s color scheme and font to make it match with the rest of your checkout page.
@@ -248,12 +253,12 @@ $ php -S localhost:4200 server.php
 
 
 ## 6. Customizable events available (Optional)
-  - onLoadComplete - This is the event to know if the payment form is successfully loaded.
-  - onBeforeSubmit - This is the event that can be triggered just before clicking the Submit Payment button.
-  - onAfterSubmit - This is the event that can be triggered just after clicking the Submit Payment button to know if the payment is successful or failed. Also, it can be used to check if the payment was done using Downpayment or Full payment was done.
-  - onValidate - This is the event in which user can call it's own function/validation here and return a value.
-  - onEsignComplete - This is the event to check if the Esign is successful or failed.
-  - onAutopayEnrolled - This is the event to check if the Autopay enrollment is successful or failed.
+  - onLoadComplete - This event indicates if the payment form is successfully loaded.
+  - onBeforeSubmit - This event can be triggered just before clicking the Submit Payment button.
+  - onAfterSubmit - This event can be triggered just after clicking the Submit Payment button to indicate if the payment is successful or failed. It can also be used to check if the payment was done using Downpayment or Full payment.
+  - onValidate - This event allows the user to call its own function/validation and return a value.
+  - onEsignComplete - This event checks if the Esign is successful or failed.
+  - onAutopayEnrolled - This event checks if the Autopay enrollment is successful or failed.
 
 >Note: All this events are stated in "node/public/index.html" file for your reference.
 
@@ -269,6 +274,6 @@ Sample Output Screen
   
 ##### PHP_firstPayment
 
-  - Run your Frontend application on different port other than 4200 and then navigate to same port (example - [http://localhost:4300](http://localhost:4300)) in your browser, enter `4000620000000007` as the test card number with a expiration date '03/30' and `737` as the CVV Code and click Confirm.
+  - Run your Frontend application on a port other than 4200 and then navigate to the port you specified (example - [http://localhost:4300](http://localhost:4300)) in your browser. Enter `4000620000000007` as the test card number with a expiration date '03/30' and `737` as the CVV Code and click Confirm.
 
 You should see a payment confirmation page.

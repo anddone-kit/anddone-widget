@@ -1,6 +1,7 @@
 /* 
 If the newPaymentIntentToken value is set to empty (""), include checkout.js in index.html. 
-checkout.js is responsible of generating test payment intent based on the amount, title, and expiresIn values specified above.
+checkout.js is responsible of generating test payment intent based on the amount, title, and expiresIn values specified in constants.js.
+These functions are included as an example of how you can generate and retrieve a payment intent.
 */
 
 // create a test order (payment intent token)
