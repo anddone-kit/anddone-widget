@@ -62,8 +62,8 @@ For PHP setup - Use **php** branch instead of **main**.
 1. Find and note your company AndDone Developer settings
     1. Login to (UAT) https://portal.uat.anddone.com/   (Production) https://portal.anddone.com/
     2. In the left menu, click "Developer" then "API Keys"
-    3. Your X-APP-KEY will be the API Key
-    4. Your X-API-KEY will be the App Key
+    3. Your X-APP-KEY will be the App Key
+    4. Your X-API-KEY will be the API Key
 
 2. Copy `.env.example` to a new file called `.env` and fill out the environment variables inside. `X-APP-KEY` and `X-API-KEY` must be filled out.
 
